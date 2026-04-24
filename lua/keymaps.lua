@@ -20,7 +20,8 @@ vim.diagnostic.config {
   jump = { float = true },
 }
 
-vim.keymap.set('n', '-', function() vim.cmd('Ex!') end, { desc = 'Open NetRW' })
+vim.keymap.set('n', '-', function() vim.cmd('Ex!') end, { desc = 'Open Netrw' })
+vim.keymap.set('n', '<leader>g', function() vim.cmd('G') end, { desc = 'Open Vim Fugitive' })
 
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
 
