@@ -1,4 +1,4 @@
--- nvim-treesitter
+-- nvim-treesitter - Thx Dr. Clason
 -- https://github.com/nvim-treesitter/nvim-treesitter
 
 ---@module 'Lazy'
