@@ -64,9 +64,17 @@ return {
       },
     }
 
-    -- Enable Telescope extensions if they are installed
-    pcall(require('telescope').load_extension, 'fzf')
-    pcall(require('telescope').load_extension, 'ui-select')
+    -- Enable Telescope extensions if they are installed.
+    -- Surface unexpected load failures instead of silently swallowing them.
+    local function load_extension(name)
+      local ok, err = pcall(require('telescope').load_extension, name)
+      if not ok then vim.notify(('telescope: failed to load "%s" extension:\n%s'):format(name, err), vim.log.levels.WARN) end
+    end
+
+    -- fzf-native is only built when `make` is available (see the plugin `cond`),
+    -- so only expect it to load in that case.
+    if vim.fn.executable 'make' == 1 then load_extension 'fzf' end
+    load_extension 'ui-select'
 
     -- See `:help telescope.builtin`
     local builtin = require 'telescope.builtin'
