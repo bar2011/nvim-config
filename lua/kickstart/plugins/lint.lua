@@ -6,6 +6,7 @@ return {
   'mfussenegger/nvim-lint',
   event = { 'BufReadPre', 'BufNewFile' },
   config = function()
+    local utils = require 'utils'
     local lint = require 'lint'
     lint.linters_by_ft = {
       markdown = { 'markdownlint' }, -- Make sure to install `markdownlint` via mason / npm
@@ -45,7 +46,7 @@ return {
 
     -- Create autocommand which carries out the actual linting
     -- on the specified events.
-    local lint_augroup = vim.api.nvim_create_augroup('lint', { clear = true })
+    local lint_augroup = utils.augroup 'lint'
     vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWritePost', 'InsertLeave' }, {
       group = lint_augroup,
       callback = function()
