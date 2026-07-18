@@ -1,0 +1,10 @@
+return {
+  _all = {
+    lua = 'nlua',
+  },
+  default = {
+    verbose = true,
+    ROOT = { 'spec' },
+    pattern = '_spec',
+  },
+}
